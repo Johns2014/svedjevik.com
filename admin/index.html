@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Nya Östteg Tider</title>
+    <style>
+        body {
+            color: #5c5140;
+            background-color: #e1ddd3;
+            background-image: url(https://thingbaker.com/storage/2012.02/5d871ab55f29a32b4d03fa31216d6b86.jpg);
+            background-repeat: repeat;
+            background-blend-mode: multiply;
+            min-height: 100vh;
+            margin: 0;
+            font-family: sans-serif;
+            padding: 20px;
+        }
+        .admin-card {
+            background-color: #fdfaf3;
+            border: 0.0625em solid #dcd3be;
+            padding: 3em;
+            border-radius: 0.125em;
+            max-width: 900px;
+            margin: 0 auto;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        h1 { font-size: 3rem; margin-bottom: 1rem; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2rem;
+        }
+        th, td {
+            padding: 15px;
+            border-bottom: 1px solid #dcd3be;
+            text-align: left;
+        }
+        th { background-color: #fdfaf3; }
+        .btn-approve {
+            background-color: green;
+            color: white;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 5px;
+        }
+        .btn-deny {
+            background-color: red;
+            color: white;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-card">
+        <h1>Admin Control Panel</h1>
+        <p>Welcome, <strong>johnadmin</strong>. Manage membership requests below.</p>
+        <hr>
+        <h2>Pending Requests</h2>
+        <table id="pendingTable">
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Age</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Rows will be injected here by JS -->
+            </tbody>
+        </table>
+        <div id="noPending" style="display:none; margin-top: 2rem;">No pending requests.</div>
+        <br>
+        <a href="../extra" style="color: #5c5140;">Back to Extra Page</a>
+    </div>
+
+    <script>
+        // Simulation of Database Fetch
+        function loadPendingUsers() {
+            const tableBody = document.querySelector('#pendingTable tbody');
+            const noPending = document.getElementById('noPending');
+            
+            // In production, this will be a fetch() to /api/admin/pending
+            const users = JSON.parse(localStorage.getItem("users") || "[]");
+            const pending = users.filter(u => !u.is_approved);
+
+            tableBody.innerHTML = "";
+            if (pending.length === 0) {
+                noPending.style.display = "block";
+            } else {
+                noPending.style.display = "none";
+                pending.forEach(user => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${user.username}</td>
+                        <td>${user.email}</td>
+                        <td>${user.age}</td>
+                        <td>
+                            <button class="btn-approve" onclick="approveUser('${user.id}')">Approve</button>
+                            <button class="btn-deny" onclick="denyUser('${user.id}')">Deny</button>
+                        </td>
+                    `;
+                    tableBody.appendChild(row);
+                });
+            }
+        }
+
+        function approveUser(id) {
+            let users = JSON.parse(localStorage.getItem("users") || "[]");
+            const index = users.findIndex(u => u.id == id);
+            if (index !== -1) {
+                users[index].is_approved = true;
+                localStorage.setItem("users", JSON.stringify(users));
+                loadPendingUsers();
+            }
+        }
+
+        function denyUser(id) {
+            let users = JSON.parse(localStorage.getItem("users") || "[]");
+            users = users.filter(u => u.id != id);
+            localStorage.setItem("users", JSON.stringify(users));
+            loadPendingUsers();
+        }
+
+        // Initial Load
+        loadPendingUsers();
+    </script>
+</body>
+</html>

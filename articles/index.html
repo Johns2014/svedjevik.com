@@ -4,62 +4,149 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nya Östteg Tider - Articles</title>
+    <style>
+        body {
+            color: #5c5140;
+            background-color: #e1ddd3;
+            background-image: url(https://thingbaker.com/storage/2012.02/5d871ab55f29a32b4d03fa31216d6b86.jpg);
+            background-repeat: repeat;
+            background-blend-mode: multiply;
+            min-height: 100vh;
+            margin: 0;
+            font-family: sans-serif;
+            position: relative;
+            overflow: hidden;
+        }
+
+        h1.main-title {
+            position: absolute;
+            top: 5%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            margin: 0;
+            text-align: center;
+            width: 100%;
+        }
+
+        .nav-btn {
+            padding: 1em;
+            width: 9rem;
+            font-size: clamp(1rem, 2vw, 1.5rem);
+            background-color:#5c5140;
+            color: #000000;
+            font-weight: 900;
+            border: none;
+            cursor: pointer;
+        }
+
+        .content-card {
+            background-color: #fdfaf3;
+            border: 0.0625em solid #dcd3be;
+            padding: 2em;
+            border-radius: 0.125em;
+            font-style: italic;
+            position: absolute;
+            top: 45%;
+            left: 0;
+            transform: none;
+            width: 100%;
+            max-width: none;
+            height: 55vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+            z-index: 1;
+        }
+
+        .search-container {
+            margin-bottom: 2rem;
+            width: 62.5%;
+        }
+
+        #articleSearch {
+            width: 100%;
+            padding: 1em;
+            font-size: clamp(1rem, 2vw, 1.5rem);
+            border: 1px solid #dcd3be;
+            border-radius: 4px;
+            background: white;
+            outline: none;
+        }
+
+        .article-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            width: 100%;
+            max-width: 80rem;
+            overflow-y: auto;
+            height: 100%;
+        }
+
+        .article-item {
+            display: block;
+            padding: 1em;
+            text-decoration: none;
+            color: #5c5140;
+            border-bottom: 1px solid #e1ddd3;
+            font-size: clamp(1rem, 2vw, 1.5rem);
+        }
+
+        .article-item:hover {
+            background-color: #f0ece0;
+        }
+    </style>
 </head>
-<body style="color: #5c5140; background-color: #e1ddd3; background-image: url(https://thingbaker.com/storage/2012.02/5d871ab55f29a32b4d03fa31216d6b86.jpg); background-repeat: repeat; background-blend-mode: multiply;">
-    <h1 style="position: absolute; top: 5%; left: 50%; transform: transLate(-50%, -50%); font-size: 4rem;">
-        Nya Östteg Tider
-    </h1>
+<body style="margin: 0; padding: 0;">
+    <h1 class="main-title">Nya Östteg Tider</h1>
+
+    <a href="https://svedjevik.com/articles" style="position: absolute; top: 20%; left: 65%; transform: translate(-50%, -50%);">
+        <button style="padding: 1em; width: 9rem; font-size: clamp(1rem, 2vw, 1.5rem); background-color:#5c5140; color: #000000; font-weight: 900; border: none; cursor: pointer;"> Articles  </button>
+    </a>
+    <a href="https://svedjevik.com" style="position: absolute; top: 20%; left: 50%; transform: translate(-50%, -50%);">
+        <button style="padding: 1em; width: 9rem; font-size: clamp(1rem, 2vw, 1.5rem); background-color:#5c5140; color: #000000; font-weight: 900; border: none; cursor: pointer;"> Home  </button>
+    </a>
+    <a href="https://svedjevik.com/extra" style="position: absolute; top: 20%; left: 35%; transform: translate(-50%, -50%);">
+        <button style="padding: 1em; width: 9rem; font-size: clamp(1rem, 2vw, 1.5rem); background-color:#5c5140; color: #000000; font-weight: 900; border: none; cursor: pointer;"> Extra  </button>
+    </a>
+    <a href="https://svedjevik.com/chat" style="position: absolute; top: 20%; left: 80%; transform: translate(-50%, -50%);">
+        <button style="padding: 1em; width: 9rem; font-size: clamp(1rem, 2vw, 1.5rem); background-color:#5c5140; color: #000000; font-weight: 900; border: none; cursor: pointer;"> Chat  </button>
+    </a>
+    <a href="https://svedjevik.com/archive" style="position: absolute; top: 20%; left: 20%; transform: translate(-50%, -50%);">
+        <button style="padding: 1em; width: 9rem; font-size: clamp(1rem, 2vw, 1.5rem); background-color:#5c5140; color: #000000; font-weight: 900; border: none; cursor: pointer;"> Archive  </button>
+    </a>
+
+    <div class="content-card">
+        <div class="search-container">
+            <input type="text" id="articleSearch" placeholder="Search articles..." onkeyup="filterArticles()">
+        </div>
+
+        <div class="article-list" id="articleList">
+            <!-- ADD NEW ARTICLES HERE -->
+            <a href="https://svedjevik.com/art1" class="article-item" data-name="Example Article 1">Example Article 1</a>
+            <a href="#" class="article-item" data-name="Example Article 2">Example Article 2</a>
+            <a href="#" class="article-item" data-name="Example Article 3">Example Article 3</a>
+        </div>
+    </div>
+
+    <script>
+        function filterArticles() {
+            const input = document.getElementById('articleSearch').value.toLowerCase();
+            const items = document.getElementsByClassName('article-item');
+            
+            for (let i = 0; i < items.length; i++) {
+                const name = items[i].getAttribute('data-name').toLowerCase();
+                if (name.includes(input)) {
+                    items[i].style.display = "";
+                } else {
+                    items[i].style.display = "none";
+                }
+            }
+        }
+    </script>
 </body>
-
-
-<a href="https://svedjevik.com/articles" style= "position: absolute; top: 20%; left: 65%; transform: transLate(-50%, -50%);">
-    <button style="padding: 1em; width: 9rem; font-size: 1.5rem; background-color:#5c5140; color: #000000; font-weight: 900;"> Articles  </button>
-</a>
-<a href="https://svedjevik.com" style= "position: absolute; top: 20%; left: 50%; transform: transLate(-50%, -50%);">
-    <button style="padding: 1em; width: 9rem; font-size: 1.5rem; background-color:#5c5140; color: #000000; font-weight: 900;"> Home  </button>
-</a>
-<a href="https://svedjevik.com/extra" style= "position: absolute; top: 20%; left: 35%; transform: transLate(-50%, -50%);">
-    <button style="padding: 1em; width: 9rem; font-size: 1.5rem; background-color:#5c5140; color: #000000; font-weight: 900;"> Extra  </button>
-</a>
-<a href="https://svedjevik.com/chat" style= "position: absolute; top: 20%; left: 80%; transform: transLate(-50%, -50%);">
-    <button style="padding: 1em; width: 9rem; font-size: 1.5rem; background-color:#5c5140; color: #000000; font-weight: 900;"> Chat  </button>
-</a>
-<a href="https://svedjevik.com/archive" style= "position: absolute; top: 20%; left: 20%; transform: transLate(-50%, -50%);">
-    <button style="padding: 1em; width: 9rem; font-size: 1.5rem; background-color:#5c5140; color: #000000; font-weight: 900;"> Archive  </button>
-</a>
-
-
-
-<body> 
-   <div style="background-color: #fdfaf3; border: 0.0625em solid #dcd3be; padding: 2em; margin: 2em 0; border-radius: 0.125em; font-style: italic; position: absolute; top: 45%; left: 20%; transform: translate(-75%, 0%); width: 80%; max-width: 80rem; z-index: 1;">
-        <h1 style="position: absolute; top: 2rem; right: 2rem; margin: 0; text-align: right;">Article Summary <br> (not added) <br></h1>   
-        
-<a href="https://svedjevik.com" style="position: absolute; top: 2rem; right: 26rem; z-index: 9999;">
-    <button style="padding: 1em 2em; font-size: 1.5rem; background-color: #5c5140; color: #000000; font-weight: 900; white-space: nowrap; border: none; cursor: pointer;"> Latest Article </button>
-</a>
-
-
-
-        <br><br><br><br><br><br><br><br>
-        <p style="margin-right: 2rem; text-align: right; font-size: 1.25rem; font-style: normal;"> 
-            hello this is a text <br> dance dance dance <br> hello this is a placeholder <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br> <br><br><br>
-        </p>
-   </div>
-
-   <div style="background-color: #fdfaf3; border: 0.0625em solid #dcd3be; padding: 2em; margin: 2em 0; border-radius: 0.125em; font-style: italic; position: absolute; top: 50%; left: 20%; transform: translate(67.5%, 0%); width: 80%; max-width: 80rem; z-index: 1;"> 
-        <h1 style="position: absolute; top: 1.8rem; left: 2.2rem; margin: 0;">Placeholder</h1>
-
-      <a href="https://svedjevik.com" style="position: absolute; top: 2rem; left: 22rem; z-index: 9999;">
-    <button style="padding: 1em 2em; font-size: 1.5rem; background-color: #5c5140; color: #000000; font-weight: 900; white-space: nowrap; border: none; cursor: pointer;"> (Article 1 placeholder) </button>
-</a>
-
-
-        <br><br><br><br>
-        <p style="margin-left: 2rem; font-size: 1.25rem; font-style: normal;"> 
-            hello this is a text <br> dance dance dance <br> hello this is a placeholder <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
-        </p>
-   </div>
-</body>
-
-
 </html>
