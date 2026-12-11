@@ -58,10 +58,10 @@
 </head>
 <body>
     <div class="admin-card">
-        <h1>Admin Control Panel</h1>
-        <p>Welcome, <strong>johnadmin</strong>. Manage membership requests below.</p>
+        <h1 style="font-size: clamp(2rem, 6vw, 3rem);">Admin Dashboard</h1>
+        <p>Welcome, <strong id="adminName">Admin</strong>. Manage membership requests below.</p>
         <hr>
-        <h2>Pending Requests</h2>
+        <h2 style="font-size: 1.5rem;">Pending Requests</h2>
         <table id="pendingTable">
             <thead>
                 <tr>
@@ -71,7 +71,7 @@
                     <th>Actions</th>
                 </tr>
             </thead>
-            <tbody>
+            <tbody id="requestBody">
                 <!-- Rows will be injected here by JS -->
             </tbody>
         </table>
@@ -81,16 +81,15 @@
     </div>
 
     <script>
-        // Simulation of Database Fetch
         function loadPendingUsers() {
-            const tableBody = document.querySelector('#pendingTable tbody');
+            const tbody = document.getElementById('requestBody');
             const noPending = document.getElementById('noPending');
             
-            // In production, this will be a fetch() to /api/admin/pending
+            // Simulate a fetch from /api/admin/pending
             const users = JSON.parse(localStorage.getItem("users") || "[]");
             const pending = users.filter(u => !u.is_approved);
 
-            tableBody.innerHTML = "";
+            tbody.innerHTML = "";
             if (pending.length === 0) {
                 noPending.style.display = "block";
             } else {
@@ -106,7 +105,7 @@
                             <button class="btn-deny" onclick="denyUser('${user.id}')">Deny</button>
                         </td>
                     `;
-                    tableBody.appendChild(row);
+                    tbody.appendChild(row);
                 });
             }
         }

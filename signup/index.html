@@ -128,15 +128,6 @@
     </div>
 
     <script>
-        // Block signup if already logged in
-        window.onload = function() {
-            const session = localStorage.getItem('user_session');
-            if (session) {
-                alert("You are already logged in!");
-                window.location.href = "/";
-            }
-        };
-
         document.getElementById('signupForm').addEventListener('submit', function(e) {
             e.preventDefault();
             const pass = document.getElementById('password').value;

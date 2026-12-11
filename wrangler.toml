@@ -1,0 +1,11 @@
+[platform]
+pages_build_output_dir = "."
+
+[vars]
+NODE_VERSION = "18"
+
+[d1_bindings]
+DB = "svedjevik_db"
+
+[rules]
+functions = { compatibility_flags = ["nodejs_compat"] }

@@ -4,38 +4,123 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nya Östteg Tider - Home</title>
+    <style>
+        body {
+            color: #5c5140;
+            background-color: #e1ddd3;
+            background-image: url(https://thingbaker.com/storage/2012.02/5d871ab55f29a32b4d03fa31216d6b86.jpg);
+            background-repeat: repeat;
+            background-blend-mode: multiply;
+            min-height: 100vh;
+            margin: 0;
+            font-family: sans-serif;
+            position: relative;
+            overflow: hidden;
+        }
+
+        h1.main-title {
+            position: absolute;
+            top: 5%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            margin: 0;
+            text-align: center;
+            width: 100%;
+        }
+
+        .nav-btn {
+            padding: 1em;
+            width: 9rem;
+            font-size: clamp(1rem, 2vw, 1.5rem);
+            background-color:#5c5140;
+            color: #000000;
+            font-weight: 900;
+            border: none;
+            cursor: pointer;
+        }
+
+        .content-card {
+            background-color: #fdfaf3;
+            border: 0.0625em solid #dcd3be;
+            padding: 2em;
+            border-radius: 0.125em;
+            font-style: italic;
+            position: absolute;
+            bottom: 5%;
+            left: 5%;
+            transform: none;
+            width: 90%;
+            max-width: 80rem;
+            z-index: 1;
+        }
+
+        .latest-article-container {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .latest-article-header {
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            margin-bottom: 1rem;
+            font-style: normal;
+        }
+
+        .article-button {
+            padding: 1em 2em;
+            font-size: clamp(1rem, 2vw, 1.5rem);
+            background-color: #5c5140;
+            color: #000000;
+            font-weight: 900;
+            border: none;
+            cursor: pointer;
+            margin-bottom: 2rem;
+        }
+
+        .article-title {
+            font-size: clamp(1.5rem, 3vw, 3rem);
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+
+        .article-summary {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            line-height: 1.6;
+            max-width: 80rem;
+            margin: 0 auto;
+        }
+    </style>
 </head>
-<body style="color: #5c5140; background-color: #e1ddd3; background-image: url(https://thingbaker.com/storage/2012.02/5d871ab55f29a32b4d03fa31216d6b86.jpg); background-repeat: repeat; background-blend-mode: multiply; min-height: 100vh; margin: 0; font-family: sans-serif; overflow: hidden;">
-    <h1 style="position: absolute; top: 5%; left: 50%; transform: translate(-50%, -50%); font-size: clamp(2.5rem, 8vw, 5rem); margin: 0; text-align: center; width: 100%;">
-        Nya Östteg Tider
-    </h1>
+<body style="margin: 0; padding: 0;">
+    <h1 class="main-title">Nya Östteg Tider</h1>
 
     <a href="https://svedjevik.com/articles" style="position: absolute; top: 20%; left: 65%; transform: translate(-50%, -50%);">
-        <button style="padding: 1em; width: 9rem; font-size: clamp(1rem, 2vw, 1.5rem); background-color:#5c5140; color: #000000; font-weight: 900; border: none; cursor: pointer;"> Articles  </button>
+        <button style="padding: 1em; width: 9rem; font-size: clamp(1rem, 2vw, 1.5rem); background-color:#5c5140; color: #000000; font-weight: 900; border: none; cursor: pointer;"> Articles </button>
     </a>
     <a href="https://svedjevik.com" style="position: absolute; top: 20%; left: 50%; transform: translate(-50%, -50%);">
-        <button style="padding: 1em; width: 9rem; font-size: clamp(1rem, 2vw, 1.5rem); background-color:#5c5140; color: #000000; font-weight: 900; border: none; cursor: pointer;"> Home  </button>
+        <button style="padding: 1em; width: 9rem; font-size: clamp(1rem, 2vw, 1.5rem); background-color:#5c5140; color: #000000; font-weight: 900; border: none; cursor: pointer;"> Home </button>
     </a>
     <a href="https://svedjevik.com/extra" style="position: absolute; top: 20%; left: 35%; transform: translate(-50%, -50%);">
-        <button style="padding: 1em; width: 9rem; font-size: clamp(1rem, 2vw, 1.5rem); background-color:#5c5140; color: #000000; font-weight: 900; border: none; cursor: pointer;"> Extra  </button>
+        <button style="padding: 1em; width: 9rem; font-size: clamp(1rem, 2vw, 1.5rem); background-color:#5c5140; color: #000000; font-weight: 900; border: none; cursor: pointer;"> Extra </button>
     </a>
     <a href="https://svedjevik.com/chat" style="position: absolute; top: 20%; left: 80%; transform: translate(-50%, -50%);">
-        <button style="padding: 1em; width: 9rem; font-size: clamp(1rem, 2vw, 1.5rem); background-color:#5c5140; color: #000000; font-weight: 900; border: none; cursor: pointer;"> Chat  </button>
+        <button style="padding: 1em; width: 9rem; font-size: clamp(1rem, 2vw, 1.5rem); background-color:#5c5140; color: #000000; font-weight: 900; border: none; cursor: pointer;"> Chat </button>
     </a>
     <a href="https://svedjevik.com/archive" style="position: absolute; top: 20%; left: 20%; transform: translate(-50%, -50%);">
-        <button style="padding: 1em; width: 9rem; font-size: clamp(1rem, 2vw, 1.5rem); background-color:#5c5140; color: #000000; font-weight: 900; border: none; cursor: pointer;"> Archive  </button>
+        <button style="padding: 1em; width: 9rem; font-size: clamp(1rem, 2vw, 1.5rem); background-color:#5c5140; color: #000000; font-weight: 900; border: none; cursor: pointer;"> Archive </button>
     </a>
 
-    <div style="background-color: #fdfaf3; border: 0.0625em solid #dcd3be; padding: 2em; margin: 2em 0; border-radius: 0.125em; font-style: italic; position: absolute; top: 45%; left: 20%; transform: translate(67.5%, 0%); width: 80%; max-width: 80rem; z-index: 1;">
-         <h1 style="position: absolute; top: 2rem; left: 2rem; margin: 0; text-align: left; font-size: clamp(1.5rem, 4vw, 2rem);">Article Summary <br> (not added) <br></h1>   
-         
-         <a href="https://svedjevik.com" style="position: absolute; top: 2rem; left: 22rem; z-index: 9999;">
-             <button style="padding: 1em 2em; font-size: clamp(1rem, 2vw, 1.5rem); background-color: #5c5140; color: #000000; font-weight: 900; white-space: nowrap; border: none; cursor: pointer;"> Latest Article </button>
-         </a>
-
-         <div style="margin-top: 10rem; margin-left: 2rem; text-align: left; font-size: clamp(1rem, 1.5vw, 1.25rem); font-style: normal; line-height: 1.6;"> 
-             hello this is a text <br> dance dance dance <br> hello this is a placeholder <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br> <br><br><br>
-         </div>
+    <div class="content-card">
+        <div class="latest-article-container">
+            <h2 class="latest-article-header">Latest Article</h2>
+            <button class="article-button">Read Latest</button>
+            <div class="article-title">The Title of Your Latest Article</div>
+            <p class="article-summary">
+                This is where you can write a summary of your latest article. 
+                You can talk about the main points, provide a teaser for the readers, 
+                and encourage them to click the button above to read the full piece.
+            </p>
+        </div>
     </div>
 </body>
 </html>
